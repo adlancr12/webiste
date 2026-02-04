@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Insurance Simulation | Proteksi Masa Depan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Warna Baru dari Gambar */
+            --lime-bright: #DFFF4F; 
+            --tosca-primary: #4FD1C5;
+            --tosca-dark: #285E61; /* Gelap sedikit agar teks kontras dengan lime */
+            --tosca-soft: #F0FFF4;
+            --bg-body: #F7FAFC;
+            --text-main: #2D3748;
+            --card-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-wrapper {
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-section h1 {
+            color: var(--tosca-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            /* Sentuhan gradasi pada teks */
+            background: linear-gradient(135deg, var(--tosca-dark) 0%, #38B2AC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ornamen warna Lime di sudut kartu */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--tosca-primary), var(--lime-bright));
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--tosca-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #EDF2F7;
+            border-radius: 12px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 24px;
+            background-color: white;
+            transition: 0.3s;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--tosca-primary);
+        }
+
+        /* Gender Toggle */
+        .toggle-group {
+            display: flex;
+            background: #EDF2F7;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+            color: #718096;
+        }
+
+        input[type="radio"] { display: none; }
+        #male:checked ~ .toggle-group label[for="male"],
+        #female:checked ~ .toggle-group label[for="female"] {
+            background: var(--lime-bright); /* Warna dari Gambar */
+            color: var(--tosca-dark);
+            box-shadow: 0 4px 12px rgba(223, 255, 79, 0.4);
+        }
+
+        /* Range Slider Styling */
+        .range-container {
+            margin-bottom: 30px;
+            padding-top: 10px;
+        }
+
+        .up-display {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--tosca-dark);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #EDF2F7;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--lime-bright); /* Warna dari Gambar */
+            border: 4px solid var(--tosca-primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+
+        /* Button */
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--tosca-primary) 0%, var(--tosca-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: auto;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(49, 151, 149, 0.2);
+        }
+
+        /* Result Section */
+        .result-placeholder {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: #A0AEC0;
+            text-align: center;
+        }
+
+        .result-content { display: none; }
+
+        .premium-box {
+            background: linear-gradient(135deg, var(--tosca-soft) 0%, #fff 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 2px solid var(--lime-bright); /* Border Lime */
+        }
+
+        .premium-box .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--tosca-dark);
+            display: block;
+        }
+
+        .benefit-card {
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--lime-bright);
+            background-color: #f9fff0;
+        }
+
+        .benefit-title {
+            font-weight: 700;
+            color: var(--tosca-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .icon-check {
+            width: 20px;
+            height: 20px;
+            background: var(--lime-bright); /* Icon Lime */
+            color: var(--tosca-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .gender-icon { width: 20px; height: 20px; fill: currentColor; }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="header-section">
+        <h1>Simulasi Perlindungan Pintar</h1>
+        <p>Tentukan masa depan Anda dengan perlindungan yang tepat.</p>
+    </div>
+
+    <div class="grid-container">
+        <div class="card">
+            <input type="radio" name="gender" id="male" checked>
+            <input type="radio" name="gender" id="female">
+            
+            <label class="form-label">Jenis Kelamin</label>
+            <div class="toggle-group">
+                <label for="male" class="toggle-btn">
+                    <svg class="gender-icon" viewBox="0 0 24 24"><path d="M9,9C10.66,9 12,7.66 12,6C12,4.34 10.66,3 9,3C7.34,3 6,4.34 6,6C6,7.66 7.34,9 9,9M9,11C6.33,11 1,12.34 1,15V17H17V15C17,12.34 11.67,11 9,11Z" /></svg>
+                    Pria
+                </label>
+                <label for="female" class="toggle-btn">
+                    <svg class="gender-icon" viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" /></svg>
+                    Wanita
+                </label>
+            </div>
+
+            <label class="form-label">Usia Anda</label>
+            <input type="number" id="userAge" class="input-control" value="25">
+
+            <label class="form-label">Tipe Pembayaran</label>
+            <select id="payType" class="input-control">
+                <option value="Berkala">Berkala (Bulanan)</option>
+                <option value="Sekaligus">Sekaligus (Single)</option>
+            </select>
+
+            <label class="form-label">Jenis Asuransi</label>
+            <select id="insType" class="input-control">
+                <option value="jiwa">Asuransi Jiwa (Life)</option>
+                <option value="kesehatan">Asuransi Kesehatan (Medical)</option>
+                <option value="unitlink">Unit Link (Investment)</option>
+            </select>
+
+            <label class="form-label">Uang Pertanggungan (UP)</label>
+            <div class="range-container">
+                <span class="up-display" id="upDisplay">Rp 500.000.000</span>
+                <input type="range" id="upSlider" min="100000000" max="2000000000" step="50000000" value="500000000" oninput="updateUPLabel(this.value)">
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.75rem; color: #A0AEC0; font-weight: 600;">
+                    <span>100 JT</span>
+                    <span>2 MILYAR</span>
+                </div>
+            </div>
+
+            <button class="btn-submit" onclick="showResults()">Lihat Simulasi</button>
+        </div>
+
+        <div class="card" id="resultCard">
+            <div id="placeholder" class="result-placeholder">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2"><path d="M12 2v20M2 12h20" /></svg>
+                <p>Klik tombol untuk melihat estimasi premi dan manfaat lengkap.</p>
+            </div>
+
+            <div id="actualContent" class="result-content">
+                <div class="premium-box">
+                    <span style="font-size: 0.9rem; font-weight: 600; color: #4A5568;">Estimasi Premi Anda</span>
+                    <span class="price" id="displayPremi">Rp 0</span>
+                    <small id="displayMethod" style="color: #718096; font-weight: 600;">Per Bulan</small>
+                </div>
+
+                <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: var(--tosca-dark);">Manfaat Utama:</h3>
+                <div id="benefitsContainer"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatRupiah(num) {
+        return "Rp " + new Intl.NumberFormat('id-ID').format(num);
+    }
+
+    function updateUPLabel(val) {
+        document.getElementById('upDisplay').innerText = formatRupiah(val);
+    }
+
+    function showResults() {
+        document.getElementById('placeholder').style.display = 'none';
+        document.getElementById('actualContent').style.display = 'block';
+        
+        const type = document.getElementById('insType').value;
+        const method = document.getElementById('payType').value;
+        const up = parseInt(document.getElementById('upSlider').value);
+        const age = parseInt(document.getElementById('userAge').value) || 25;
+        
+        const container = document.getElementById('benefitsContainer');
+        const premiText = document.getElementById('displayPremi');
+        const methodText = document.getElementById('displayMethod');
+
+        methodText.innerText = method === 'Sekaligus' ? 'Sekali Bayar' : 'Per Bulan';
+
+        let baseRate = 0;
+        let benefits = [];
+
+        if(type === 'jiwa') {
+            baseRate = (up * 0.00028) + (age * 350); 
+            benefits = [
+                { t: `Uang Pertanggungan ${formatRupiah(up)}`, d: `Warisan finansial untuk keluarga tercinta.` },
+                { t: "Extra Terminal Illness", d: "Santunan tunai jika didiagnosis penyakit kritis stadium akhir." }
+            ];
+        } else if(type === 'kesehatan') {
+            baseRate = (up * 0.00085) + (age * 1100);
+            benefits = [
+                { t: "Fasilitas Kamar 1 Bed", d: "Privasi penuh selama masa perawatan di rumah sakit." },
+                { t: "Wilayah Pertanggungan Luas", d: "Proteksi kesehatan hingga seluruh Asia." }
+            ];
+        } else {
+            baseRate = (up * 0.0014) + (age * 2200);
+            benefits = [
+                { t: "Nilai Tunai Fleksibel", d: "Potensi hasil investasi untuk dana pendidikan atau pensiun." },
+                { t: "Bonus Loyalitas", d: "Tambahan unit investasi di tahun ke-10 dan ke-15." }
+            ];
+        }
+
+        let finalPremi = method === 'Sekaligus' ? baseRate * 55 : baseRate;
+        premiText.innerText = formatRupiah(Math.round(finalPremi));
+
+        container.innerHTML = benefits.map(b => `
+            <div class="benefit-card">
+                <div class="benefit-title"><span class="icon-check">✓</span> ${b.t}</div>
+                <div class="benefit-detail" style="font-size: 0.9rem; color: #718096;">${b.d}</div>
+            </div>
+        `).join('');
+    }
+</script>
+
+</body>
+</html>
